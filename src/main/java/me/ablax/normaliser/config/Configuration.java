@@ -1,4 +1,4 @@
-package me.ablax.normaliser;
+package me.ablax.normaliser.config;
 
 import java.util.List;
 

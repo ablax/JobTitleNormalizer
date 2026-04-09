@@ -1,5 +1,6 @@
 package me.ablax.normaliser;
 
+import me.ablax.normaliser.config.Configuration;
 /**
  * Normalises job titles against a configured list of valid titles.
  */
