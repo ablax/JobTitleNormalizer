@@ -22,12 +22,12 @@ public class Configuration {
      * Creates a configuration with the given values.
      *
      * @param jobTitles configured job titles
-     * @param sanitizeInput whether input should be sanitised before comparison
+     * @param sanitiseInput whether input should be sanitised before comparison
      * @param similarityThreshold minimum similarity score for a match
      */
-    public Configuration(final List<String> jobTitles, final boolean sanitizeInput, final double similarityThreshold) {
+    public Configuration(final List<String> jobTitles, final boolean sanitiseInput, final double similarityThreshold) {
         this.jobTitles = jobTitles;
-        this.sanitiseInput = sanitizeInput;
+        this.sanitiseInput = sanitiseInput;
         this.similarityThreshold = similarityThreshold;
     }
 

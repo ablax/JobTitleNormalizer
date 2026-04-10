@@ -83,3 +83,18 @@ Set `sanitiseInput` to `false` in `Configuration` if you want raw-string matchin
 
 - If no title passes the threshold, the normaliser returns `"Unknown"`.
 - Null/blank input also returns `"Unknown"`.
+
+## Coverage Snapshot
+
+Based on the generated coverage report (captured on `2026-04-10`):
+
+- Class coverage: `80%` (`4/5`)
+- Method coverage: `89.5%` (`17/19`)
+- Branch coverage: `95.5%` (`42/44`)
+- Line coverage: `93.1%` (`81/87`)
+
+Package highlights:
+
+- `me.ablax.normaliser.service`: `100%` line coverage
+- `me.ablax.normaliser.strategy`: `100%` line coverage
+- `me.ablax.normaliser` (entrypoint package): `0%` line coverage
