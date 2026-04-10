@@ -1,6 +1,7 @@
 package me.ablax.normaliser.strategy;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 /**
  * Compares two job titles using Levenshtein distance.
@@ -20,8 +21,8 @@ public class LevenshteinDistanceStrategy implements ComparisonStrategy {
             return 0.0;
         }
 
-        final String inputLowered = input.trim().toLowerCase();
-        final String titleLowered = jobTitle.trim().toLowerCase();
+        final String inputLowered = input.trim().toLowerCase(Locale.ROOT);
+        final String titleLowered = jobTitle.trim().toLowerCase(Locale.ROOT);
 
         int maxLength = Math.max(inputLowered.length(), titleLowered.length());
         int neededChanges = calculate(inputLowered, titleLowered);

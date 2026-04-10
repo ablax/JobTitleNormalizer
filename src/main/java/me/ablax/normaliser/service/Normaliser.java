@@ -4,9 +4,10 @@ import me.ablax.normaliser.config.Configuration;
 import me.ablax.normaliser.strategy.ComparisonStrategy;
 import me.ablax.normaliser.strategy.LevenshteinDistanceStrategy;
 
+import java.util.Locale;
 
 /**
- * Normalises job titles against a configured list of valid titles.
+ * Normalises job titles using configured titles and a comparison strategy.
  */
 public class Normaliser {
 
@@ -15,17 +16,17 @@ public class Normaliser {
     private final Sanitiser sanitiser;
 
     /**
-     * Constructs a Normaliser with default configuration.
+     * Creates a normaliser with default configuration.
      */
     public Normaliser() {
         this(new Configuration(), new LevenshteinDistanceStrategy());
     }
 
     /**
-     * Constructs a Normaliser with the specified configuration.
+     * Creates a normaliser with the given configuration and comparison strategy.
      *
-     * @param config             the configuration containing valid job titles
-     * @param comparisonStrategy the comparison strategy used by normaliser
+     * @param config configuration for job titles and matching
+     * @param comparisonStrategy strategy used to compare titles
      */
     public Normaliser(final Configuration config, final ComparisonStrategy comparisonStrategy) {
         this.config = config;
@@ -34,10 +35,10 @@ public class Normaliser {
     }
 
     /**
-     * Returns the closest matching normalised job title.
+     * Returns the closest matching configured job title.
      *
      * @param jobTitle input job title
-     * @return best matching title
+     * @return matching configured title, or {@code "Unknown"} if no match is found
      */
     public String normalise(final String jobTitle) {
         if (jobTitle == null || jobTitle.trim().isBlank()) {
@@ -48,7 +49,7 @@ public class Normaliser {
 
         final String processedTitle = shouldSanitise
                 ? this.sanitiser.sanitise(jobTitle)
-                : jobTitle;
+                : jobTitle.trim().toLowerCase();
 
         String bestMatch = "Unknown";
         double bestScore = 0.0;
@@ -56,7 +57,7 @@ public class Normaliser {
         for (final String configuredTitle : this.config.getJobTitles()) {
             final String processedConfiguredTitle = shouldSanitise
                     ? this.sanitiser.sanitise(configuredTitle)
-                    : configuredTitle;
+                    : configuredTitle.trim().toLowerCase(Locale.ROOT);
 
             final double score = this.strategy.compare(processedTitle, processedConfiguredTitle);
 
