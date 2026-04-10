@@ -1,5 +1,7 @@
 package me.ablax.normaliser;
 
+import me.ablax.normaliser.service.Normaliser;
+
 public class Main {
     public static void main(String[] args) {
         Normaliser normaliser = new Normaliser();

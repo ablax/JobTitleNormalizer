@@ -21,6 +21,7 @@ class LevenshteinDistanceStrategyTest {
             "'cat', 'cats', 0.75",
             "'cats', 'cat', 0.75",
             "'Java engineer', 'Software engineer', 0.5882353",
+            "'C# engineer', 'Software engineer', 0.5294117",
             "'Chief Accountant', 'Accountant', 0.625"
     })
     void compare_shouldReturnExpectedSimilarity_forHappyPathCases(

@@ -1,5 +1,6 @@
 package me.ablax.normaliser;
 
+import me.ablax.normaliser.service.Normaliser;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
